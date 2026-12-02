@@ -1,0 +1,37 @@
+{
+  "_note": "Fiverr gig conventions used by gigcheck.py. These are common limits as of this writing and Fiverr changes them. Check Fiverr's current seller documentation and update here.",
+  "limits": {
+    "title_max": 80,
+    "title_prefix": "I will",
+    "description_max": 1200,
+    "description_min_recommended": 400,
+    "tags_max": 5,
+    "tag_max_chars": 20,
+    "first_visible_chars": 120,
+    "profile_description_max": 600
+  },
+  "off_platform_patterns": [
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "\\b(\\+?\\d[\\d\\s().-]{8,}\\d)\\b",
+    "\\b(whatsapp|telegram|skype|discord|signal|wechat|viber|snapchat|instagram dm|gmail|hotmail|outlook)\\b",
+    "\\b(paypal|venmo|wise|payoneer|bank transfer|crypto|bitcoin|cash app)\\b",
+    "https?://|www\\.|\\b\\w+\\.(com|io|net|org|dev|co)\\b",
+    "\\b(contact me (outside|off)|reach me (outside|off)|pay outside|off[- ]?platform|direct payment)\\b"
+  ],
+  "overclaim_patterns": [
+    "\\b(100\\s*%\\s*(guarantee|guaranteed|satisfaction|success|ranking))\\b",
+    "\\b(guaranteed (results|ranking|sales|traffic|followers|approval))\\b",
+    "\\b(#\\s?1|number one|no\\.?\\s?1|best (seller|freelancer|designer|developer|on fiverr))\\b",
+    "\\b(top[- ]rated|fiverr'?s choice|pro verified)\\b",
+    "\\b(unlimited (revisions|concepts|changes))\\b",
+    "\\b(cheapest|lowest price|dirt cheap)\\b"
+  ],
+  "weak_openers": [
+    "dear (sir|buyer|customer|client)",
+    "welcome to my gig",
+    "hello and welcome",
+    "are you looking for",
+    "you have come to the right place",
+    "i am a (professional|passionate|highly)"
+  ]
+}

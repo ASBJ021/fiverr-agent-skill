@@ -1,0 +1,7 @@
+{
+  "name": "fiverr-agent-skill",
+  "version": "0.1.0",
+  "description": "Ten Claude skills for Fiverr sellers: gig writing, pricing, profile, market research, buyer replies, order delivery, reviews, gig media, humanizing, and funnel audits. Skills write; you publish and send.",
+  "license": "MIT",
+  "keywords": ["fiverr", "freelance", "gigs", "pricing", "seller", "agent-skill"]
+}

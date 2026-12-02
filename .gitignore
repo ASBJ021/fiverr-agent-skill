@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+voice.md
+gig.txt
+profile.txt
+gigs.csv
+draft.txt
+clean.txt
+drafts/
+approved/
+research/
+voice.md

@@ -1,0 +1,6 @@
+# One gig idea per line:  service | target buyer | lowest acceptable price (optional) | main keyword (optional)
+# Lines starting with # are ignored. Specific beats vague.
+# Rewrites of your three live gigs (floors = current lowest package price; change if your real floor differs):
+Sim2Real robot behavior: train in MuJoCo or Isaac Lab, transfer to your real arm or humanoid with ROS 2 | robotics startups and labs with hardware and a task that works in sim but not on the robot | 1000 | sim2real
+Custom object detection, tracking, and segmentation model trained on your images or video, deployable to Jetson | teams with visual data and no in-house computer vision engineer | 700 | computer vision
+Fine-tune (LoRA/QLoRA) and quantize an open-source LLM or VLM to run on your own GPU or Jetson | teams paying too much for cloud inference who want a smaller model on their own hardware | 500 | llm fine tuning

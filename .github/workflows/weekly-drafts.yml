@@ -1,0 +1,42 @@
+# EXAMPLE workflow: prepare Fiverr gig packages from queue/ideas.txt on demand or weekly and attach
+# them as a downloadable artifact. Nothing is published and no messages are sent. Review the packages,
+# fill in [CONFIRM] placeholders, then create or update the gig in Fiverr by hand.
+#
+# Setup (in a PRIVATE repo, since your voice profile contains personal and pricing details):
+#   Settings > Secrets and variables > Actions:
+#     ANTHROPIC_API_KEY  your API key
+#     VOICE_MD           the full contents of your filled-in voice.md
+# Check Claude Code's current install and headless docs; flags can change between versions.
+name: weekly-fiverr-packages
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Install skills for this project
+        run: mkdir -p .claude/skills && cp -r skills/fv-* .claude/skills/
+      - name: Write voice profile from secret
+        run: printf '%s' "$VOICE_MD" > voice.md
+        env:
+          VOICE_MD: ${{ secrets.VOICE_MD }}
+      - name: Prepare gig packages
+        run: scripts/draft-queue.sh queue/ideas.txt
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Run local checks (informational)
+        run: scripts/check-drafts.sh || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fiverr-gig-packages
+          path: drafts/
